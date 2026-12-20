@@ -293,7 +293,7 @@ footer h4{font-family:var(--serif);color:#fff;font-size:1.3rem;font-weight:600;m
           </ul>
           <div class="price-row">
             <p class="price"><small>R$</small> 19,90</p>
-            <p class="price-note">Pagamento único · Cartão ou Pix · Garantia de 7 dias</p>
+            <p class="price-note">Pagamento único · Pix, cartão ou boleto · Garantia de 7 dias</p>
             <button class="btn btn-navy" type="button" data-checkout="livro1">Quero o Livro 1 + bônus</button>
           </div>
         </div>
@@ -316,7 +316,7 @@ footer h4{font-family:var(--serif);color:#fff;font-size:1.3rem;font-weight:600;m
           </ul>
           <div class="price-row">
             <p class="price"><small>R$</small> 57,90</p>
-            <p class="price-note">Pagamento único · Cartão ou Pix</p>
+            <p class="price-note">Pagamento único · Pix, cartão ou boleto</p>
             <button class="btn btn-navy" type="button" data-checkout="livro2">Comprar o Livro 2</button>
           </div>
         </div>
@@ -339,7 +339,7 @@ footer h4{font-family:var(--serif);color:#fff;font-size:1.3rem;font-weight:600;m
           </ul>
           <div class="price-row">
             <p class="price"><small>R$</small> 79,90</p>
-            <p class="price-note">Pagamento único · Cartão ou Pix</p>
+            <p class="price-note">Pagamento único · Pix, cartão ou boleto</p>
             <button class="btn btn-navy" type="button" data-checkout="livro3">Comprar o Livro 3</button>
           </div>
         </div>
@@ -375,7 +375,7 @@ footer h4{font-family:var(--serif);color:#fff;font-size:1.3rem;font-weight:600;m
           <span class="now">R$ 117,90</span>
           <span class="sum">Comprados separadamente: <s>R$ 157,70</s><br>Você economiza R$ 39,80 no combo</span>
         </div>
-        <p class="price-note">Pagamento único · Cartão de crédito ou Pix · Garantia de 7 dias</p>
+        <p class="price-note">Pagamento único · Pix, cartão ou boleto · Garantia de 7 dias</p>
         <button class="btn btn-gold" type="button" data-checkout="combo">Quero a série completa</button>
       </div>
     </div>
@@ -419,7 +419,7 @@ footer h4{font-family:var(--serif);color:#fff;font-size:1.3rem;font-weight:600;m
   <div class="wrap">
     <div class="guarantee-grid">
       <div class="gcard"><div class="gicon">7 dias</div><h3>Garantia de 7 dias</h3><p>Leia com calma. Se a série não for para você, solicite o reembolso dentro do prazo de garantia da plataforma.</p></div>
-      <div class="gcard"><div class="gicon">Pix</div><h3>Cartão ou Pix</h3><p>Pagamento único, sem mensalidade, processado com segurança pela Kiwify. Acesso na área de membros após a confirmação.</p></div>
+      <div class="gcard"><div class="gicon">Pix</div><h3>Pix, cartão ou boleto</h3><p>Pagamento único, sem mensalidade, processado com segurança pela Kiwify. Acesso na área de membros após a confirmação.</p></div>
       <div class="gcard"><div class="gicon">PDF</div><h3>Leia onde estiver</h3><p>Livros digitais em PDF, com sumário, quadros-resumo e checklists — no celular, no tablet ou no computador.</p></div>
     </div>
   </div>
@@ -449,10 +449,10 @@ footer h4{font-family:var(--serif);color:#fff;font-size:1.3rem;font-weight:600;m
 <script>
 /* Checkouts reais da Kiwify — cada botão abre a oferta do seu atributo data-checkout. */
 var CHECKOUT_LINKS = {
-  livro1: "https://pay.kiwify.com.br/SFEjr2I",   /* Livro 1 · Básico + bônus — R$ 19,90 */
-  livro2: "https://pay.kiwify.com.br/R6BjoFJ",   /* Livro 2 · Prático — R$ 57,90 */
-  livro3: "https://pay.kiwify.com.br/7XrEdDn",   /* Livro 3 · Avançado — R$ 79,90 */
-  combo:  "https://pay.kiwify.com.br/sGGlQtQ"    /* Combo Série Completa — R$ 117,90 */
+  livro1: "https://pay.kiwify.com.br/SFEjr2I?split=1",   /* Livro 1 · Básico + bônus — R$ 19,90 */
+  livro2: "https://pay.kiwify.com.br/R6BjoFJ?split=1",   /* Livro 2 · Prático — R$ 57,90 */
+  livro3: "https://pay.kiwify.com.br/7XrEdDn?split=1",   /* Livro 3 · Avançado — R$ 79,90 */
+  combo:  "https://pay.kiwify.com.br/sGGlQtQ?split=1"    /* Combo Série Completa — R$ 117,90 */
 };
 var CHECKOUT_VALUES = { livro1: 19.90, livro2: 57.90, livro3: 79.90, combo: 117.90 };
 var dl=document.getElementById("baixar-checklist");
