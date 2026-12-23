@@ -224,6 +224,16 @@ footer strong{color:#fff;font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.barra{transition:none}}
 </style>
+<!-- Microsoft Clarity: mapa de cliques, rolagem e gravacao das visitas.
+     Sem o aceite do visitante, roda sem cookies. -->
+<script>
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxa7b8q0gd");
+(function(){var v=null;try{v=localStorage.getItem('mc_consent');}catch(e){}
+window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:v==='granted'?'granted':'denied'});
+window.clarity('set','pagina','reforma');})();
+</script>
 </head>
 <body>
 
@@ -461,6 +471,7 @@ footer strong{color:#fff;font-weight:600}
     <p><strong>Reforma Tributária sem juridiquês</strong><br>Série de ebooks de Geden Rodrigues, edição 2026.<br>© 2026 Geden Rodrigues. Pagamento processado pela Kiwify.</p>
     <p class="aviso"><b>Aviso importante:</b> esta é a página comercial de um autor independente. O material é educativo, não é publicação oficial de nenhum órgão público, não é consultoria tributária e não substitui o seu contador. Baseado em fontes oficiais consultadas até dezembro de 2026. A regulamentação da reforma continua em evolução.</p>
   </div>
+<p class="mc-priv"><a href="#" data-privacidade>Privacidade e cookies</a></p>
 </footer>
 
 <div class="barra" id="barra" aria-hidden="true">
@@ -502,6 +513,65 @@ document.querySelectorAll("[data-checkout]").forEach(function(btn){
   function atualiza(){ var on=!heroVisivel&&!fimVisivel; barra.classList.toggle("on",on); barra.setAttribute("aria-hidden", on?"false":"true"); barra.querySelector("button").tabIndex = on?0:-1; }
   new IntersectionObserver(function(e){ heroVisivel=e[0].isIntersecting; atualiza(); }).observe(hero);
   new IntersectionObserver(function(e){ fimVisivel=e[0].isIntersecting; atualiza(); }).observe(fim);
+})();
+</script>
+<!-- Aviso de cookies e privacidade + marcacao dos cliques de compra (Clarity) -->
+<style>
+#mcBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:560px;margin:0 auto;background:#14181f;color:#fff;border-radius:12px;padding:14px 16px;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);display:none}
+#mcBar p{margin:0 0 10px}#mcBar a{color:#ffd77a}
+#mcBar .mcb{display:flex;gap:8px;flex-wrap:wrap}
+#mcBar button{font:600 14px system-ui,sans-serif;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+#mcOk{background:#ffd77a;color:#14181f}#mcNo{background:#2c333f;color:#fff}
+#mcDlg{max-width:620px;width:calc(100% - 32px);border:0;border-radius:12px;padding:20px 22px;font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d232c}
+#mcDlg h2{font-size:19px;margin:0 0 10px}#mcDlg h3{font-size:15px;margin:14px 0 4px}#mcDlg p,#mcDlg li{margin:0 0 6px}
+#mcDlg::backdrop{background:rgba(0,0,0,.5)}#mcDlg .mcx{margin-top:12px;background:#14181f;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.mc-priv{font-size:13px;margin:10px 0 0;text-align:center}.mc-priv a{color:inherit;opacity:.8}
+</style>
+<div id="mcBar" role="region" aria-label="Aviso de cookies">
+  <p>Usamos a Microsoft Clarity e o Pixel da Meta para entender como a página é usada (cliques e rolagem) e melhorar o conteúdo. Nada do que você digita é gravado. <a href="#" data-privacidade>Saiba mais</a></p>
+  <div class="mcb"><button id="mcOk" type="button">Aceitar</button><button id="mcNo" type="button">Recusar</button></div>
+</div>
+<dialog id="mcDlg" aria-labelledby="mcT">
+  <h2 id="mcT">Privacidade e cookies</h2>
+  <p>Esta página é de Geden Rodrigues, autor independente. Contato para assuntos de privacidade: suporte.grpservicos@gmail.com.</p>
+  <h3>O que é coletado nesta página</h3>
+  <ul>
+    <li><b>Microsoft Clarity:</b> registra cliques, rolagem e movimentos na página, e grava a tela da visita para formar mapas de calor. O que é digitado em campos não é gravado. Serve só para melhorar a página.</li>
+    <li><b>Pixel da Meta:</b> registra a visita e o clique nos botões de compra, para medir os anúncios no Facebook e no Instagram.</li>
+    <li><b>Kiwify:</b> o pagamento acontece no site da Kiwify, que segue a política de privacidade dela.</li>
+  </ul>
+  <h3>Cookies</h3>
+  <p>Se você aceitar, a Clarity usa cookies para ligar as páginas de uma mesma visita. Se recusar, ela funciona sem cookies, e cada página vista é tratada como uma visita separada e anônima.</p>
+  <h3>Por quanto tempo</h3>
+  <p>As gravações ficam guardadas na Clarity por até 30 dias, e os mapas de calor por até 9 meses.</p>
+  <h3>Seus direitos</h3>
+  <p>Pela LGPD (Lei nº 13.709/2018), você pode pedir informações, correção ou exclusão dos seus dados pelo contato acima. Você pode mudar sua escolha de cookies quando quiser: <a href="#" id="mcReabrir">mudar minha escolha</a>.</p>
+  <button class="mcx" type="button" id="mcFechar">Fechar</button>
+</dialog>
+<script>
+(function(){
+  var bar=document.getElementById('mcBar'),dlg=document.getElementById('mcDlg');
+  function get(){try{return localStorage.getItem('mc_consent');}catch(e){return null;}}
+  function save(v){try{localStorage.setItem('mc_consent',v);}catch(e){}
+    if(window.clarity)window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:v});
+    bar.style.display='none';}
+  if(!get())bar.style.display='block';
+  document.getElementById('mcOk').onclick=function(){save('granted');};
+  document.getElementById('mcNo').onclick=function(){save('denied');};
+  function abrir(e){if(e)e.preventDefault();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
+  document.querySelectorAll('[data-privacidade]').forEach(function(a){a.addEventListener('click',abrir);});
+  document.getElementById('mcFechar').onclick=function(){dlg.close?dlg.close():dlg.removeAttribute('open');};
+  document.getElementById('mcReabrir').onclick=function(e){e.preventDefault();try{localStorage.removeItem('mc_consent');}catch(x){}
+    document.getElementById('mcFechar').onclick();bar.style.display='block';};
+  // Marca na Clarity quem clicou para ir ao checkout (para filtrar as gravações dessas pessoas)
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('a[href*="pay.kiwify.com.br"],[data-checkout]');
+    if(!el||!window.clarity)return;
+    var nome=(el.getAttribute('data-checkout')||(el.textContent||'').trim()).slice(0,40);
+    window.clarity('set','botao_checkout',nome);
+    window.clarity('event','clique_checkout');
+    window.clarity('upgrade','clique_checkout');
+  },true);
 })();
 </script>
 </body>
