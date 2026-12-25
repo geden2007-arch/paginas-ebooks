@@ -108,7 +108,8 @@ footer a{color:inherit}
   <p class="fonte">Livro 1 da série de Geden Rodrigues, 40 páginas, feito a partir da legislação e da Receita Federal. Material educativo, não substitui o contador.</p>
   <div class="compra">
    <div class="preco"><b>R$ 19,90</b><small>Livro 1 + 4 bônus<br>pagamento único</small></div>
-   <a class="btn" href="https://pay.kiwify.com.br/SFEjr2I?split=1">Quero comprar</a>
+<div class="demo-video" style="margin:18px auto;max-width:320px;text-align:center"><p style="font-weight:800;margin:0 0 10px">Veja o Livro 1 por dentro em 2 minutos</p><video controls playsinline preload="none" poster="assets/upload-f4eb827af091f314.webp" data-video-parts="assets/demo-reforma-livro-1.part00.txt,assets/demo-reforma-livro-1.part01.txt,assets/demo-reforma-livro-1.part02.txt,assets/demo-reforma-livro-1.part03.txt,assets/demo-reforma-livro-1.part04.txt" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#111;box-shadow:0 16px 36px rgba(0,0,0,.18)"></video><button type="button" class="demo-play" style="margin-top:10px;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;background:#111827;color:#fff">▶ Assistir demonstração</button><p style="font-size:.85rem;color:#5b6b66;margin:8px 0 0">Conteúdo gerado por IA</p></div>
+      <a class="btn" href="https://pay.kiwify.com.br/SFEjr2I?split=1">Quero comprar</a>
    <div class="garantia"><svg class="sg" viewBox="0 0 64 64" width="50" height="50" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc94d" stroke="#e0a21c" stroke-width="3"/><circle cx="32" cy="32" r="23.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2.5"/><text x="32" y="35" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="23" fill="#1f2a37">7</text><text x="32" y="46" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="8.5" letter-spacing=".5" fill="#1f2a37">DIAS</text></svg><p><b>Garantia de 7 dias</b>Não gostou? Seu dinheiro volta.</p></div>
    <div class="conf"><span>Pix, boleto ou até 4x no cartão</span><span>Pagamento pela Kiwify</span></div>
    <div class="mais"><a href="https://pay.kiwify.com.br/sGGlQtQ?split=1">Série completa: R$ 117,90</a><a id="baixar-checklist" href="assets/upload-e297a4841e769d1b.pdf" download="checklist-mei-simples-2027-gratis.pdf">Checklist grátis</a></div>
@@ -184,6 +185,7 @@ footer a{color:inherit}
 <script>
 (function(){ var dl=document.getElementById("baixar-checklist"); if(dl) dl.addEventListener("click",function(){ if(window.fbq) fbq('track','Lead',{content_name:'checklist-mei-simples-2027'}); }); })();
 </script>
+<script>document.querySelectorAll('.demo-video').forEach(function(box){var v=box.querySelector('video'),b=box.querySelector('.demo-play');b.addEventListener('click',function(){b.disabled=true;b.textContent='Carregando vídeo...';Promise.all(v.dataset.videoParts.split(',').map(function(u){return fetch(u).then(function(r){return r.text()})})).then(function(parts){var bin=atob(parts.join('')),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));b.remove();return v.play()}).catch(function(){b.disabled=false;b.textContent='Tentar assistir novamente'})})});</script>
 </body>
 </html>
 
