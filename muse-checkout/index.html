@@ -502,6 +502,25 @@ body.pausado .spread-slot *,body.pausado .showcase *{animation-play-state:paused
   .boneco{width:168px}
 }
 </style>
+
+<style>
+/* Correção mobile 26/12: nada mais largo que a tela do celular */
+html,body{max-width:100%;overflow-x:clip}
+.wrap{width:100%}
+.checkout{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.checkout>*,.hero-grid>*,.demo-body>*,.media-grid>*,.showcase>*{min-width:0}
+.paybox,.summary{max-width:100%;overflow-wrap:anywhere}
+#paymentBrick_container,#paymentBrick_container iframe{max-width:100%!important;width:100%!important}
+.field input{max-width:100%}
+@media(max-width:640px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .checkout,.demo-body,.media-grid,.showcase{grid-template-columns:minmax(0,1fr)}
+ .paybox{padding:22px 18px;border-radius:22px}
+ .summary{padding:22px 18px}
+ .pains,.inside,.modules,.steps{grid-template-columns:minmax(0,1fr)}
+ .bonus,.guarantee{padding:24px 18px}
+}
+</style>
 </head>
 <body>
 <div class="page-social-bg" aria-hidden="true"><span class="bg-app p1"><span class="app-tile tile-chat"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path fill="#128c4a" d="M8.6 7.4c.2-.5.5-.5.8-.5h.7c.2 0 .5 0 .6.5l.8 2c.1.2 0 .5-.2.7l-.6.7a7.4 7.4 0 0 0 3 3l.7-.6c.2-.2.5-.3.7-.2l2 .8c.5.2.5.4.5.6v.7c0 .3-.1.6-.5.8-4.9 1.2-10-3.9-8.8-8.8.1-.3.2-.6.3-.7Z"/></svg></span></span><span class="bg-app p2"><span class="app-tile tile-camera"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"/></svg></span></span><span class="bg-app p3"><span class="app-tile tile-video"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#fff"/><path fill="#c81e1e" d="M10 9.2v5.6L15 12Z"/></svg></span></span><span class="bg-app p4"><span class="app-tile tile-music"><svg viewBox="0 0 24 24"><path fill="#fff" d="M9 18.2V6l10-2v11.2a3.4 3.4 0 1 1-2-3.1V7.2L11 8.8v9.4a3.4 3.4 0 1 1-2-3.1Z"/></svg></span></span><span class="bg-app p5"><span class="app-tile tile-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="#fff"/><path fill="none" stroke="#2563eb" stroke-width="2" d="m4 7 8 6 8-6"/></svg></span></span><span class="bg-app p6"><span class="app-tile tile-calendar"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="#fff" stroke="#cbd5e1"/><path fill="#ef4444" d="M3.5 8a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v2h-17Z"/><circle cx="8" cy="14" r="1.4" fill="#0d9488"/><circle cx="12" cy="14" r="1.4" fill="#d97706"/><circle cx="16" cy="14" r="1.4" fill="#2563eb"/></svg></span></span><span class="bg-app p7"><span class="app-tile tile-photo"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="2.4" fill="#fff"/><path fill="#fff" d="m4 19 5.5-6 3.5 3.6L16 13l4 6Z"/></svg></span></span><span class="bg-app p8"><span class="app-tile tile-bank"><svg viewBox="0 0 24 24"><path fill="#fff" d="m12 3 9 5H3Zm-7 7h3v7H5Zm5.5 0h3v7h-3Zm5.5 0h3v7h-3ZM3 19h18v2H3Z"/></svg></span></span></div>
